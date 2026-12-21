@@ -227,3 +227,39 @@
   h3 { padding-bottom: 8px; margin-bottom: 8px; font-size: 1rem; border-bottom: 1px solid var(--c-line-strong); }
   li a { display: block; padding: 6px 0; }
 }
+
+// =========================================================
+// 고정 헤더 : 상단 유틸 바(41px)는 스크롤되어 올라가고, 로고·주메뉴 줄만 고정
+// =========================================================
+.site-header {
+  position: sticky;
+  top: -41px;
+  z-index: 100;
+  background: var(--c-bg);
+  @include mobile-only { top: 0; }
+  &.is-scrolled .header { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
+}
+// 고정 헤더에 가려지지 않도록 이동 위치 보정
+#content, #footer { scroll-margin-top: 110px; }
+
+// 4-05 검색 레이어 : 자주 찾는 검색어
+.search-layer__keyword {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  max-width: 760px;
+  margin-top: 14px;
+  h3 { font-size: 0.8125rem; color: var(--c-text-sub); }
+  ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  a {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 0.8125rem;
+    background: var(--c-bg);
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    &:hover { border-color: var(--c-text); }
+  }
+}

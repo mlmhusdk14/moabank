@@ -11,10 +11,10 @@
 <body>
 
 <!-- 0-01 본문 바로가기 -->
-<div class="skip-nav"><a href="#content">본문 바로가기</a></div>
+<div class="skip-nav"><a href="#content">본문 바로가기</a><a href="#footer">푸터 바로가기</a></div>
 
 <!-- ===================== LAY-01 공통 헤더 ===================== -->
-<header id="header">
+<header id="header" class="site-header">
 <div class="top-bar">
   <div class="top-bar__inner">
     <!-- 1-01 사용자 구분 메뉴 -->
@@ -116,6 +116,16 @@
       <input type="search" id="searchInput" placeholder="검색어를 입력하세요">
       <button type="submit" class="btn btn--primary">검색</button>
     </form>
+    <div class="search-layer__keyword">
+      <h3>자주 찾는 검색어</h3>
+      <ul>
+        <li><a href="#none">자유적금</a></li>
+        <li><a href="#none">인증서 발급</a></li>
+        <li><a href="#none">이체 한도</a></li>
+        <li><a href="#none">환율</a></li>
+        <li><a href="#none">보안카드</a></li>
+      </ul>
+    </div>
   </div>
 </div>
 </header>
@@ -276,6 +286,8 @@
       </div>
     </div>
     <div class="prd-list" id="prdPanel" role="tabpanel" aria-labelledby="tab-deposit">
+      <!-- 10-12 조회기준일 · D: baseDate -->
+      <p class="prd-list__meta">조회기준일 <time datetime="2026-12-22" data-bind="baseDate">2026.12.22</time> (연이율, 세금 납부 전, <strong>우대금리 포함</strong>)</p>
       <div class="prd-list__head" aria-hidden="true"><span>상품명</span><span>기간</span><span>금리(세전)</span><span></span></div><!-- 10-04 -->
       <ul class="prd-list__items">
         <!-- 10-05 상품 항목 : main.js에서 PRODUCTS 데이터로 렌더링 (아래는 JS 미동작 시 기본 마크업) -->
@@ -355,18 +367,53 @@
       </dl>
     </section>
   </div>
+
+  <!-- 15 서비스 안내 -->
+  <div class="service">
+    <section class="service__box" aria-labelledby="guideTitle">
+      <h2 class="service__title" id="guideTitle">인터넷뱅킹 이용안내</h2>
+      <ul class="service__links">
+        <li><a href="#none">이용시간 안내</a></li>
+        <li><a href="#none">금리 조회</a></li>
+        <li><a href="#none">수수료 안내</a></li>
+        <li><a href="#none">환율 조회</a></li>
+        <li><a href="#none">인증서 발급/재발급</a></li>
+        <li><a href="#none">금융계산기</a></li>
+        <li><a href="#none">보안프로그램 안내</a></li>
+        <li><a href="#none">이체한도 안내</a></li>
+      </ul>
+    </section>
+    <section class="service__box" aria-labelledby="counselTitle">
+      <h2 class="service__title" id="counselTitle">상담 안내</h2>
+      <dl class="service__counsel">
+        <div><dt>전화상담</dt><dd><strong>[대표번호]</strong> 평일 09:00~18:00</dd></div>
+        <div><dt>이메일상담</dt><dd>24시간 신청 가능</dd></div>
+        <div><dt>챗봇 모아톡</dt><dd>24시간 운영</dd></div>
+        <div><dt>사고신고</dt><dd><strong>[신고번호]</strong> 24시간 · 365일</dd></div>
+      </dl>
+    </section>
+    <a href="#none" class="service__app">
+      <span class="service__app-text"><strong>모아뱅크 앱 하나로<br>모든 금융을 간편하게</strong><span>앱 설치 안내 보기</span></span>
+      <img src="assets/images/character/momo.svg" alt="">
+    </a>
+  </div>
 </main>
 
 <!-- ===================== 14 푸터 ===================== -->
-<footer class="footer">
+<footer class="footer" id="footer" tabindex="-1">
   <div class="footer__top">
     <div class="inner">
       <ul class="footer__links"><!-- 14-02 -->
+        <li><a href="#none">은행소개</a></li>
+        <li><a href="#none">영업점 안내</a></li>
         <li><a href="#none" class="is-privacy">개인정보처리방침</a></li>
         <li><a href="#none">이용약관</a></li>
         <li><a href="#none">전자금융거래약관</a></li>
-        <li><a href="accessibility.html">웹접근성 정책</a></li>
-        <li><a href="sitemap.html">사이트맵</a></li>
+        <li><a href="#none">사고신고</a></li>
+        <li><a href="#none">전자민원접수</a></li>
+        <li><a href="#none">상품공시실</a></li>
+        <li><a href="#none">보안센터</a></li>
+        <li><a href="#none">웹접근성 이용안내</a></li>
       </ul>
       <!-- 14-03 패밀리 사이트 : 선택만으로 이동하지 않음 -->
       <form class="footer__family" action="#none">
@@ -382,11 +429,19 @@
   </div>
   <div class="footer__bottom">
     <div class="inner">
+      <div class="footer__info">
+        <p class="footer__tel">대표 <strong>[대표번호]</strong> <span>평일 09:00~18:00</span></p>
+        <ul class="footer__sns">
+          <li><a href="#none" aria-label="모아뱅크 블로그">Blog</a></li>
+          <li><a href="#none" aria-label="모아뱅크 유튜브">YouTube</a></li>
+          <li><a href="#none" aria-label="모아뱅크 인스타그램">Instagram</a></li>
+        </ul>
       <p>
         본 사이트는 웹 퍼블리싱 포트폴리오를 위한 가상 은행입니다.<br>
         캐릭터 '모모 · 아롱' · Design &amp; Markup 임연아 · KWCAG 2.2 / WCAG 2.2 AA 기준 작업<br>
         <small>Copyright © MOA BANK Portfolio. All rights reserved.</small>
       </p>
+      </div>
       <ul class="footer__marks"><!-- 14-07 -->
         <li>웹 접근성<br>준수 작업</li>
         <li>반응형<br>대응</li>
@@ -394,6 +449,17 @@
     </div>
   </div>
 </footer>
+
+<!-- 16 퀵메뉴 : PC 1440px 이상에서 고정, 모바일은 TOP만 -->
+<aside class="quick-bar" aria-label="퀵메뉴">
+  <ul class="quick-bar__list">
+    <li><a href="#none"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>관심상품<span class="quick-bar__count" data-count="fav">0</span></a></li>
+    <li><a href="#none"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16v13H4zM9 7V4h6v3"/></svg>상품비교<span class="quick-bar__count" data-count="compare">0</span></a></li>
+    <li><a href="#none"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>오늘 본 상품<span class="quick-bar__count" data-count="recent">0</span></a></li>
+    <li><a href="#none"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01" stroke-linecap="round"/></svg>이용안내</a></li>
+  </ul>
+  <button type="button" class="quick-bar__top" aria-label="맨 위로 이동">TOP</button>
+</aside>
 
 <!-- MOD-01 세션 만료 안내 모달 -->
 <div class="modal" id="sessionModal" role="dialog" aria-modal="true" aria-labelledby="sessionModalTitle" aria-describedby="sessionModalText">

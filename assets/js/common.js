@@ -32,6 +32,44 @@
     }
   };
 
+  /* ---------- 관심상품 · 비교함 · 오늘 본 상품 저장 (16 퀵메뉴 숫자와 연동) ---------- */
+  window.MoaStore = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem('moa_' + k)) || []; } catch (e) { return []; } },
+    has: function (k, id) { return this.get(k).indexOf(id) > -1; },
+    toggle: function (k, id) {
+      var arr = this.get(k), i = arr.indexOf(id), added = i < 0;
+      if (added) arr.push(id); else arr.splice(i, 1);
+      localStorage.setItem('moa_' + k, JSON.stringify(arr));
+      updateCounts();
+      return added;
+    }
+  };
+  function updateCounts() {
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var n = MoaStore.get(el.dataset.count).length;
+      el.textContent = n;
+      el.parentNode.setAttribute('aria-label', el.parentNode.textContent.replace(/\d+$/, '').trim() + ' ' + n + '개');
+    });
+  }
+  updateCounts();
+
+  /* ---------- 고정 헤더 : 스크롤하면 그림자 ---------- */
+  var siteHeader = document.getElementById('header');
+  var sentinel = document.createElement('div');
+  sentinel.setAttribute('aria-hidden', 'true');
+  siteHeader.parentNode.insertBefore(sentinel, siteHeader);
+  new IntersectionObserver(function (entries) {
+    siteHeader.classList.toggle('is-scrolled', !entries[0].isIntersecting);
+    body.classList.toggle('is-scrolled', !entries[0].isIntersecting); // TOP 버튼 노출
+  }, { rootMargin: '41px 0px 0px 0px' }).observe(sentinel);
+
+  /* ---------- 16 퀵메뉴 TOP : 맨 위로 이동 후 첫 요소에 포커스 ---------- */
+  var topBtn = document.querySelector('.quick-bar__top');
+  if (topBtn) topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.querySelector('.skip-nav a').focus({ preventScroll: true });
+  });
+
   /* ---------- 2-08·09 글자 크기 ---------- */
   var FONT_STEPS = [90, 100, 112.5, 125];
   var fontIdx = Number(localStorage.getItem('fontScale'));

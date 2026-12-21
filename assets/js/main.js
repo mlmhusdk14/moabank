@@ -64,11 +64,20 @@
     var items = (window.MOCK_PRODUCTS[type] || []).slice(0, 4); // 탭당 최대 4개
     if (!items.length) { list.innerHTML = '<li class="prd-list__empty">현재 안내할 상품이 없습니다.</li>'; return; } // MSG-02
     list.innerHTML = items.map(function (p) {
+      var on = function (k) { return MoaStore.has(k, p.prdCd) ? 'true' : 'false'; };
       return '<li class="prd-list__item">' +
-        '<div class="prd-list__name"><h3><span class="badge">' + esc(p.prdTypeNm) + '</span>' + esc(p.prdNm) + '</h3><p>' + esc(p.prdDesc) + '</p></div>' +
+        '<div class="prd-list__name">' +
+          (p.tags ? '<p class="prd-list__tags">' + p.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>' : '') +
+          '<h3><span class="badge">' + esc(p.prdTypeNm) + '</span>' + esc(p.prdNm) + '</h3><p class="prd-list__desc">' + esc(p.prdDesc) + '</p>' +
+          '<div class="prd-list__acts">' +
+            '<button type="button" class="act act--fav" data-store="fav" data-id="' + esc(p.prdCd) + '" aria-pressed="' + on('fav') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>관심상품<span class="blind"> ' + esc(p.prdNm) + '</span></button>' +
+            '<button type="button" class="act act--compare" data-store="compare" data-id="' + esc(p.prdCd) + '" aria-pressed="' + on('compare') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>비교함 담기<span class="blind"> ' + esc(p.prdNm) + '</span></button>' +
+          '</div>' +
+        '</div>' +
         '<dl><dt>가입기간</dt><dd>' + esc(p.termText) + '</dd></dl>' +
-        '<dl class="rate"><dt>' + RATE_LABEL[p.rateType] + '</dt><dd>연 ' + MoaFormat.rate(p.rate) + '</dd></dl>' +
-        '<a href="product/detail.html?prdCd=' + encodeURIComponent(p.prdCd) + '" class="btn btn--line btn--s prd-list__go">자세히<span class="blind"> ' + esc(p.prdNm) + '</span></a>' +
+        '<dl class="rate"><dt>' + RATE_LABEL[p.rateType] + '</dt><dd>연 ' + MoaFormat.rate(p.rate) + '</dd>' +
+          (p.baseRate ? '<dd class="rate__base">기본 ' + MoaFormat.rate(p.baseRate) + '</dd>' : '') + '</dl>' +
+        '<a href="product/detail.html?prdCd=' + encodeURIComponent(p.prdCd) + '" class="btn btn--line btn--s prd-list__go" data-recent="' + esc(p.prdCd) + '">자세히<span class="blind"> ' + esc(p.prdNm) + '</span></a>' +
         '</li>';
     }).join('');
   }
@@ -93,6 +102,20 @@
       e.preventDefault();
       selectTab(tabs[(i + next + tabs.length) % tabs.length], true);
     });
+  });
+  // 10-13 관심상품 · 10-14 비교함 담기 (최대 3개) · 오늘 본 상품
+  list.addEventListener('click', function (e) {
+    var act = e.target.closest('[data-store]');
+    if (act) {
+      var key = act.dataset.store, id = act.dataset.id, name = act.querySelector('.blind').textContent.trim();
+      if (!MoaStore.has(key, id) && key === 'compare' && MoaStore.get(key).length >= 3) { MoaCommon.announce('비교함에는 최대 3개까지 담을 수 있습니다.'); alert('비교함에는 최대 3개까지 담을 수 있습니다.'); return; }
+      var added = MoaStore.toggle(key, id);
+      act.setAttribute('aria-pressed', added);
+      MoaCommon.announce(name + (key === 'fav' ? (added ? ' 관심상품에 등록했습니다.' : ' 관심상품에서 뺐습니다.') : (added ? ' 비교함에 담았습니다.' : ' 비교함에서 뺐습니다.')));
+      return;
+    }
+    var go = e.target.closest('[data-recent]');
+    if (go && !MoaStore.has('recent', go.dataset.recent)) MoaStore.toggle('recent', go.dataset.recent);
   });
   render('deposit');
 
