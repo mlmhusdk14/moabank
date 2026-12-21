@@ -1,0 +1,77 @@
+// =========================================================
+// 14 푸터
+// =========================================================
+.footer {
+  margin-top: 64px;
+  background: var(--c-bg-gray);
+  border-top: 1px solid var(--c-line);
+
+  &__top {
+    background: var(--c-bg);
+    border-bottom: 1px solid var(--c-line);
+    .inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 52px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+  }
+
+  // 14-02 약관 링크
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    font-size: 0.8125rem;
+    a:hover { text-decoration: underline; }
+    .is-privacy { font-weight: 700; color: var(--c-navy); .is-contrast & { color: var(--c-coral); } }
+  }
+
+  // 14-03 패밀리 사이트 (선택만으로 이동하지 않음)
+  &__family {
+    display: flex;
+    gap: 4px;
+    select {
+      width: 180px;
+      height: 36px;
+      padding: 0 12px;
+      background: var(--c-bg);
+      border: 1px solid #ccc;
+    }
+  }
+
+  &__bottom .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 26px;
+    padding-bottom: 34px;
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--c-text-sub);
+  }
+
+  // 14-07 인증 마크
+  &__marks {
+    display: flex;
+    gap: 10px;
+    li {
+      display: grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      font-size: 0.6875rem;
+      line-height: 1.35;
+      text-align: center;
+      color: #555;
+      background: var(--c-bg);
+      border: 1px solid var(--c-btn-line);
+      .is-contrast & { color: #fff; }
+    }
+  }
+}

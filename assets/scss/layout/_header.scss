@@ -1,0 +1,229 @@
+// =========================================================
+// LAY-01 공통 헤더 (설계서 1~4)
+// =========================================================
+
+// 1·2 상단 유틸 바
+.top-bar {
+  border-bottom: 1px solid var(--c-line);
+  @include mobile-only { display: none; }
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 40px;
+  }
+}
+
+// 1-01 사용자 구분 탭
+.biz-nav {
+  display: flex;
+  height: 40px;
+  a {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    font-size: 0.8125rem;
+    color: #555;
+    border-right: 1px solid var(--c-line);
+    &:first-child { border-left: 1px solid var(--c-line); }
+    &[aria-current='page'] {
+      font-weight: 700;
+      color: var(--c-on-navy);
+      background: var(--c-navy);
+    }
+    .is-contrast & { color: var(--c-text); }
+  }
+}
+
+// 2 유틸 메뉴
+.util {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.8125rem;
+  color: #555;
+  .is-contrast & { color: var(--c-text); }
+
+  > li { display: flex; align-items: center; gap: 6px; }
+  > li + li::before {
+    content: '';
+    width: 1px;
+    height: 11px;
+    margin-right: 8px;
+    background: #ccc;
+  }
+  a:hover { text-decoration: underline; }
+
+  // 로그인 상태에서는 숨겨진 2-01·02 뒤 첫 항목의 구분선 제거
+  .is-login & > li.only-login:nth-child(3)::before { content: none; }
+
+  // 2-03 로그인 상태
+  &__user { font-weight: 700; color: var(--c-text); }
+  &__timer { font-weight: 700; color: var(--c-rate); font-variant-numeric: tabular-nums; }
+}
+
+// 2-08·09 글자 크기
+.font-size {
+  display: flex;
+  border: 1px solid #ccc;
+  button {
+    width: 26px;
+    height: 22px;
+    font-size: 0.75rem;
+    & + button { border-left: 1px solid #ccc; }
+  }
+}
+
+// 2-10 고대비
+.btn-contrast[aria-pressed='true'] { font-weight: 700; color: var(--c-coral); }
+
+// 3·4 헤더
+.header {
+  position: relative;
+  z-index: 100;
+  background: var(--c-bg);
+  border-bottom: 2px solid var(--c-navy);
+  .is-contrast & { border-bottom-color: #fff; }
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    height: 86px;
+    @include mobile-only { height: 60px; gap: 0; justify-content: space-between; }
+  }
+}
+
+// 3-01 로고 (메인에서만 h1)
+.logo a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  img { width: 34px; height: 34px; }
+  .logo__text { font-size: 1.375rem; font-weight: 900; color: var(--c-navy); letter-spacing: -0.04em; }
+  .logo__en { font-size: 0.6875rem; color: var(--c-text-weak); }
+  .is-contrast & .logo__text { color: #fff; }
+  @include mobile-only { .logo__en { display: none; } }
+}
+
+// 4-01 주메뉴
+.gnb {
+  flex: 1;
+  @include mobile-only { display: none; }
+
+  &__list { display: flex; gap: 44px; }
+  &__item { position: static; }
+  &__link {
+    display: flex;
+    align-items: center;
+    height: 86px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    &:hover,
+    &[aria-expanded='true'] { color: var(--c-coral); box-shadow: inset 0 -3px 0 var(--c-coral); }
+    .is-contrast &:hover { color: var(--c-coral); }
+  }
+
+  // 4-03 2차 메뉴 (펼침 패널)
+  &__sub {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    padding: 28px 0 32px;
+    background: var(--c-bg);
+    border-top: 1px solid var(--c-line);
+    border-bottom: 1px solid var(--c-line);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    &.is-open { display: block; }
+    ul {
+      @include container;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 40px;
+      padding-left: 260px;
+    }
+    a { font-size: 0.9375rem; &:hover { text-decoration: underline; } }
+  }
+}
+
+// 4-04·06 검색 · 전체메뉴 버튼
+.header-btns {
+  display: flex;
+  gap: 8px;
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+  svg { width: 24px; height: 24px; stroke: var(--c-text); }
+}
+
+// 4-05 검색 레이어
+.search-layer {
+  display: none;
+  padding: 24px 0;
+  background: var(--c-bg-gray);
+  border-bottom: 1px solid var(--c-line);
+  &.is-open { display: block; }
+  form {
+    @include container;
+    display: flex;
+    gap: 8px;
+    max-width: 760px;
+  }
+  input {
+    flex: 1;
+    min-height: 48px;
+    padding: 0 16px;
+    background: var(--c-bg);
+    border: 1px solid var(--c-text);
+  }
+}
+
+// 전체메뉴 (모바일에서는 GNB·유틸이 이 안으로 통합)
+.all-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  overflow-y: auto;
+  background: var(--c-bg);
+  &.is-open { display: block; }
+
+  &__head {
+    @include container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    border-bottom: 1px solid var(--c-line);
+    h2 { font-size: 1.125rem; }
+  }
+  &__util {
+    @include container;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    background: var(--c-bg-gray);
+    @include tablet { display: none; }
+  }
+  &__body {
+    @include container;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 24px;
+    padding-bottom: 40px;
+    @include tablet { grid-template-columns: repeat(4, 1fr); }
+  }
+  h3 { padding-bottom: 8px; margin-bottom: 8px; font-size: 1rem; border-bottom: 1px solid var(--c-line-strong); }
+  li a { display: block; padding: 6px 0; }
+}
