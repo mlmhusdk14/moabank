@@ -1,0 +1,79 @@
+// =========================================================
+// Design Tokens
+// - 색상은 CSS 변수로 선언해 고대비 모드(.is-contrast)에서 한 번에 교체
+// - 명도 대비: 본문 #222 / 보조 #666(5.7:1) / 금리 #C2410C(5.2:1)
+// =========================================================
+
+// Breakpoints (설계서 기준)
+$bp-tablet: 768px;
+$bp-pc: 1200px;
+
+// Layout
+$container: 1200px;
+$gutter: 40px;
+$gutter-mo: 20px;
+
+// Font
+$font-base: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+:root {
+  // brand
+  --c-navy: #1c2b4b;
+  --c-navy-light: #e8ecf4;
+  --c-coral: #ff7a59;
+
+  // text
+  --c-text: #222222;
+  --c-text-sub: #666666;
+  --c-text-weak: #707070; // 4.9:1
+  --c-rate: #c2410c;
+  --c-on-navy: #ffffff;
+  --c-on-navy-sub: #c3cde0;
+
+  // surface · line
+  --c-bg: #ffffff;
+  --c-bg-gray: #f5f5f5;
+  --c-bg-row: #f7f7f7;
+  --c-line: #dddddd;
+  --c-line-weak: #eeeeee;
+  --c-line-strong: #222222;
+  --c-btn-line: #bbbbbb;
+
+  // notice
+  --c-warn-bg: #fff6de;
+  --c-warn-line: #f0d48a;
+  --c-warn-text: #8a2e14;
+
+  // focus
+  --c-focus: #ff7a59;
+  --focus-ring: 0 0 0 3px var(--c-focus);
+
+  // radius · spacing
+  --radius-s: 4px;
+  --radius-m: 10px;
+  --space-section: 56px;
+}
+
+// 고대비 모드 (2-10)
+.is-contrast {
+  --c-navy: #000000;
+  --c-navy-light: #000000;
+  --c-coral: #ffd400;
+  --c-text: #ffffff;
+  --c-text-sub: #ffffff;
+  --c-text-weak: #ffffff;
+  --c-rate: #ffd400;
+  --c-on-navy: #ffffff;
+  --c-on-navy-sub: #ffffff;
+  --c-bg: #000000;
+  --c-bg-gray: #000000;
+  --c-bg-row: #000000;
+  --c-line: #ffffff;
+  --c-line-weak: #ffffff;
+  --c-line-strong: #ffffff;
+  --c-btn-line: #ffffff;
+  --c-warn-bg: #000000;
+  --c-warn-line: #ffd400;
+  --c-warn-text: #ffd400;
+  --c-focus: #ffd400;
+}

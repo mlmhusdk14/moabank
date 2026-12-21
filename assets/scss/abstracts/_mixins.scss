@@ -1,0 +1,33 @@
+
+// 반응형: 모바일 퍼스트
+@mixin tablet { @media (min-width: $bp-tablet) { @content; } }
+@mixin pc { @media (min-width: $bp-pc) { @content; } }
+@mixin mobile-only { @media (max-width: ($bp-tablet - 1)) { @content; } }
+
+// 화면에는 숨기고 화면낭독기에는 읽히는 텍스트
+@mixin blind {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// 한 줄 말줄임
+@mixin ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container + ($gutter * 2);
+  margin: 0 auto;
+  padding: 0 $gutter-mo;
+  @include tablet { padding: 0 $gutter; }
+}
