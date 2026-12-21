@@ -26,7 +26,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px 22px;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     a:hover { text-decoration: underline; }
     .is-privacy { font-weight: 700; color: var(--c-navy); .is-contrast & { color: var(--c-coral); } }
   }
@@ -51,7 +51,7 @@
     gap: 16px;
     padding-top: 26px;
     padding-bottom: 34px;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     line-height: 1.8;
     color: var(--c-text-sub);
   }
@@ -63,9 +63,9 @@
     li {
       display: grid;
       place-items: center;
-      width: 68px;
-      height: 68px;
-      font-size: 0.6875rem;
+      width: 88px;
+      height: 88px;
+      font-size: 0.875rem;
       line-height: 1.35;
       text-align: center;
       color: #555;
@@ -92,7 +92,7 @@
       align-items: center;
       min-height: 32px;
       padding: 0 12px;
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       background: var(--c-bg);
       border: 1px solid var(--c-line);
       border-radius: 999px;

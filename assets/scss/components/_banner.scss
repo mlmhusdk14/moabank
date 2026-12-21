@@ -24,7 +24,7 @@
   &__label {
     display: inline-block;
     padding: 3px 8px;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 700;
     color: #1d1d1d;
     background: var(--c-coral);
@@ -67,7 +67,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--c-on-navy-sub);
     .current { font-weight: 700; color: var(--c-on-navy); }
     button {
@@ -100,8 +100,8 @@
     background: #f4f6f5;
     border-radius: 22px;
   }
-  &__brand { font-size: 0.6875rem; color: #666; }
-  &__card { padding: 12px 14px; font-size: 0.6875rem; background: #fff; border-radius: 10px; }
+  &__brand { font-size: 11px /*장식 이미지*/; color: #666; }
+  &__card { padding: 12px 14px; font-size: 11px /*장식 이미지*/; background: #fff; border-radius: 10px; }
   &__amount { display: block; margin: 4px 0 8px; font-size: 1.125rem; font-weight: 700; }
   &__bar { height: 6px; margin-top: 8px; background: #e5e5e5; span { display: block; width: 62%; height: 100%; background: #ff7a59; } }
 }
@@ -112,7 +112,7 @@
     right: 300px;
     bottom: 180px;
     padding: 8px 12px;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 700;
     white-space: nowrap;
     color: #1c2b4b;
