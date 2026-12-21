@@ -1,0 +1,260 @@
+// =========================================================
+// MAIN-01 메인 (설계서 5~13)
+// =========================================================
+.main { padding-top: 24px; }
+
+// 비주얼 + 로그인 박스
+.visual {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  @include pc { grid-template-columns: 1fr 300px; }
+}
+
+// 7 로그인 박스
+.login-box {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  border: 1px solid var(--c-line);
+
+  &__title { font-size: 1.125rem; font-weight: 700; }
+  &__desc { margin-bottom: 16px; font-size: 0.8125rem; color: var(--c-text-sub); }
+  &__btns { display: grid; gap: 8px; @include tablet { grid-template-columns: repeat(3, 1fr); } @include pc { grid-template-columns: 1fr; } }
+  &__sub {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    color: #555;
+    .is-contrast & { color: #fff; }
+    li + li::before { content: '|'; margin-right: 12px; color: #ccc; }
+  }
+  &__cert {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 0.8125rem;
+    border-top: 1px solid var(--c-line-weak);
+    @include mobile-only { margin-top: 16px; }
+    a { font-weight: 700; color: var(--c-navy); .is-contrast & { color: var(--c-coral); } }
+  }
+
+  // 7-09 로그인 상태
+  &__last { margin: 4px 0 16px; font-size: 0.75rem; color: var(--c-text-sub); }
+  &__acct {
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--c-navy-light);
+    dt { font-size: 0.8125rem; font-weight: 700; }
+    dd { font-size: 0.8125rem; color: var(--c-text-sub); }
+    .balance { margin-top: 6px; font-size: 1.25rem; font-weight: 700; color: var(--c-text); }
+  }
+  &__acct-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+}
+
+// 8 빠른메뉴
+.quick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 20px;
+  border: 1px solid var(--c-line);
+  @include tablet { grid-template-columns: repeat(8, 1fr); }
+
+  li + li { border-left: 1px solid var(--c-line-weak); }
+  @include mobile-only {
+    li:nth-child(5) { border-left: 0; }
+    li:nth-child(n + 5) { border-top: 1px solid var(--c-line-weak); }
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 20px 4px;
+    font-size: 0.875rem;
+    text-align: center;
+    &:hover { background: var(--c-bg-gray); }
+  }
+  svg { width: 30px; height: 30px; stroke: var(--c-navy); .is-contrast & { stroke: #fff; } }
+}
+
+// 9 금융사기 주의
+.notice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 20px;
+  padding: 13px 18px;
+  font-size: 0.875rem;
+  background: var(--c-warn-bg);
+  border: 1px solid var(--c-warn-line);
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--c-warn-text);
+    svg { width: 16px; height: 16px; stroke: currentColor; }
+  }
+  &__text { flex: 1; min-width: 240px; }
+  &__link { font-size: 0.8125rem; color: #555; text-decoration: underline; .is-contrast & { color: #fff; } }
+}
+
+// 10 금융상품
+.product {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: var(--space-section);
+  @include pc { grid-template-columns: 260px 1fr; gap: 40px; }
+
+  &__title { font-size: 1.625rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.04em; }
+  &__desc { margin: 10px 0 22px; font-size: 0.875rem; color: var(--c-text-sub); }
+}
+
+// 10-03 상품 종류 탭
+.tab {
+  display: flex;
+  border-top: 1px solid var(--c-line-strong);
+  @include pc { flex-direction: column; }
+  @include mobile-only { overflow-x: auto; }
+
+  &__btn {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 4px;
+    font-size: 0.9375rem;
+    text-align: left;
+    border-bottom: 1px solid var(--c-line-weak);
+    @include mobile-only { justify-content: center; padding: 0 16px; }
+    &::after { content: '›'; color: var(--c-text-weak); @include mobile-only { content: none; } }
+    &[aria-selected='true'] {
+      font-weight: 700;
+      color: var(--c-navy);
+      box-shadow: inset 0 -2px 0 var(--c-navy);
+      .is-contrast & { color: var(--c-coral); box-shadow: inset 0 -2px 0 var(--c-coral); }
+      @include pc { box-shadow: none; }
+    }
+  }
+}
+
+// 10-04~11 상품 목록
+.prd-list {
+  border-top: 1px solid var(--c-line-strong);
+
+  &__head {
+    display: none;
+    @include tablet {
+      display: grid;
+      grid-template-columns: 1fr 150px 150px 110px;
+      padding: 10px 8px;
+      font-size: 0.75rem;
+      color: var(--c-text-weak);
+      background: var(--c-bg-row);
+    }
+  }
+  &__item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 20px 8px;
+    border-bottom: 1px solid var(--c-line-weak);
+    @include tablet { grid-template-columns: 1fr 150px 150px 110px; gap: 0; }
+  }
+  &__name {
+    grid-column: 1 / -1;
+    @include tablet { grid-column: auto; }
+    h3 { display: flex; align-items: center; gap: 6px; font-size: 1.0625rem; }
+    p { margin-top: 4px; font-size: 0.8125rem; color: var(--c-text-sub); @include ellipsis; }
+  }
+  dl { dt { font-size: 0.75rem; color: var(--c-text-weak); } dd { font-size: 0.9375rem; font-weight: 700; } }
+  .rate dd { font-size: 1.125rem; color: var(--c-rate); }
+  &__go { grid-column: 1 / -1; @include tablet { grid-column: auto; justify-self: end; } }
+  &__empty { padding: 40px 0; text-align: center; color: var(--c-text-sub); }
+}
+
+// 11·12·13 하단 3단
+.bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px 20px;
+  margin-top: var(--space-section);
+  @include pc { grid-template-columns: repeat(3, 1fr); }
+}
+
+// 11 공지사항
+.board-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--c-line-weak);
+  a { flex: 1; min-width: 0; font-size: 0.875rem; @include ellipsis; &:hover { text-decoration: underline; } }
+  time { flex-shrink: 0; font-size: 0.8125rem; color: var(--c-text-weak); .is-contrast & { color: #fff; } }
+}
+
+// 12 이벤트
+.event {
+  position: relative;
+  margin-top: 14px;
+  &__slide {
+    position: relative;
+    display: none;
+    height: 212px;
+    padding: 22px;
+    overflow: hidden;
+    background: #f3efe6;
+    &.is-active { display: block; }
+    .is-contrast & { background: #000; border: 1px solid #fff; }
+  }
+  &__label { font-size: 0.75rem; font-weight: 700; color: #6b5a38; .is-contrast & { color: #ffd400; } }
+  &__title { display: block; margin-top: 8px; font-size: 1.1875rem; line-height: 1.4; }
+  &__img { position: absolute; right: 24px; bottom: -4px; width: 130px; }
+  &__ctrl {
+    position: absolute;
+    left: 22px;
+    bottom: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #6b5a38;
+    .is-contrast & { color: #fff; }
+    button { display: grid; place-items: center; width: 28px; height: 28px; svg { width: 12px; height: 12px; stroke: currentColor; } }
+  }
+}
+
+// 13 고객센터
+.cs {
+  &__bot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--c-navy-light);
+    img { width: 44px; }
+    strong { display: block; font-size: 0.9375rem; color: var(--c-navy); .is-contrast & { color: #fff; } }
+    span { font-size: 0.8125rem; color: #555; .is-contrast & { color: #fff; } }
+  }
+  &__tel > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--c-line-weak);
+  }
+  dt { font-size: 0.875rem; color: #555; .is-contrast & { color: #fff; } }
+  dd { font-size: 1.125rem; font-weight: 700; }
+}

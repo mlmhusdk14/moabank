@@ -1,0 +1,45 @@
+// 버튼 공통 (.btn)
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px; // 터치 영역 44px
+  padding: 0 18px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: background-color 0.2s;
+
+  &--primary {
+    color: var(--c-on-navy);
+    background: var(--c-navy);
+    &:hover { background: #2c3f68; }
+    .is-contrast & { border-color: #fff; &:hover { color: #000; background: #ffd400; } }
+  }
+  &--line {
+    color: var(--c-text);
+    background: var(--c-bg);
+    border-color: var(--c-btn-line);
+    &:hover { border-color: var(--c-text); }
+  }
+  &--s {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+  &--block { width: 100%; }
+}
+
+// 배지
+.badge {
+  display: inline-block;
+  padding: 0 5px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--c-navy);
+  border: 1px solid var(--c-navy);
+  .is-contrast & { color: #fff; border-color: #fff; }
+}

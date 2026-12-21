@@ -1,0 +1,45 @@
+// =========================================================
+// MOD-01 세션 만료 안내 모달
+// =========================================================
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  &.is-open { display: flex; }
+
+  &__box {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px;
+    background: var(--c-bg);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    .is-contrast & { border: 2px solid #fff; }
+  }
+  &__head { display: flex; align-items: center; justify-content: space-between; }
+  &__title { font-size: 1.25rem; font-weight: 700; }
+  &__close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -12px;
+    svg { width: 18px; height: 18px; stroke: var(--c-text); }
+  }
+  &__text { margin: 12px 0 16px; font-size: 0.9375rem; line-height: 1.6; }
+  &__time {
+    padding: 12px 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--c-rate);
+    background: var(--c-bg-gray);
+    font-variant-numeric: tabular-nums;
+  }
+  &__btns { display: flex; gap: 8px; margin-top: 16px; .btn { flex: 1; } }
+}
