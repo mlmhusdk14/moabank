@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모아뱅크 | 개인</title>
+  <meta name="description" content="모아뱅크 개인 인터넷뱅킹 - 웹 퍼블리싱 포트폴리오용 가상 은행">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- 0-01 본문 바로가기 -->
+<div class="skip-nav"><a href="#content">본문 바로가기</a></div>
+
+<!-- ===================== LAY-01 공통 헤더 ===================== -->
+<header id="header">
+<div class="top-bar">
+  <div class="top-bar__inner">
+    <!-- 1-01 사용자 구분 메뉴 -->
+    <nav class="biz-nav" aria-label="사용자 구분">
+      <a href="/" aria-current="page">개인</a><!-- 1-02 -->
+      <a href="#none">기업</a><!-- 1-03 /corp 범위 외 -->
+      <a href="#none">자산관리</a><!-- 1-04 /wm 범위 외 -->
+    </nav>
+
+    <!-- 2 유틸 메뉴 -->
+    <ul class="util">
+      <li class="only-logout"><a href="login.html">로그인</a></li><!-- 2-01 -->
+      <li class="only-logout"><a href="#none">회원가입</a></li><!-- 2-02 범위 외 -->
+      <!-- 2-03~05 [로그인] D: custNm, remainSec -->
+      <li class="only-login">
+        <span class="util__user"><span data-bind="custNm">홍길동</span>님</span>
+        <button type="button" class="btn btn--line btn--s" data-action="logout">로그아웃</button>
+      </li>
+      <li class="only-login">
+        <span>남은 시간</span>
+        <span class="util__timer" data-bind="remainTime">10:00</span>
+        <button type="button" class="btn btn--line btn--s" data-action="extend">연장</button>
+      </li>
+      <li><a href="#none">인증센터</a></li><!-- 2-06 범위 외 -->
+      <li>
+        <span id="fontSizeLabel">글자크기</span><!-- 2-07 -->
+        <div class="font-size" role="group" aria-labelledby="fontSizeLabel">
+          <button type="button" data-font="down" aria-label="글자 작게">−</button><!-- 2-08 -->
+          <button type="button" data-font="up" aria-label="글자 크게">+</button><!-- 2-09 -->
+        </div>
+      </li>
+      <li><button type="button" class="btn-contrast" aria-pressed="false">고대비</button></li><!-- 2-10 -->
+      <li><a href="#none" lang="en">ENGLISH</a></li><!-- 2-11 범위 외 -->
+    </ul>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header__inner">
+    <!-- 3-01 로고 : 메인에서만 h1 -->
+    <h1 class="logo">
+      <a href="/">
+        <img src="assets/images/logo.svg" alt="">
+        <span class="logo__text">모아뱅크</span>
+        <span class="logo__en" lang="en" aria-hidden="true">MOA BANK</span>
+      </a>
+    </h1>
+
+    <!-- 4-01 주메뉴 : 2차 메뉴는 오버·포커스 시 펼침, ESC로 닫기 -->
+    <nav class="gnb" aria-label="주메뉴">
+      <ul class="gnb__list">
+        <li class="gnb__item">
+          <a href="account/list.html" class="gnb__link" aria-expanded="false" aria-controls="gnb-sub1">조회</a>
+          <div class="gnb__sub" id="gnb-sub1"><ul><li><a href="account/list.html">계좌조회</a></li><li><a href="account/history.html">거래내역</a></li></ul></div>
+        </li>
+        <li class="gnb__item">
+          <a href="transfer/step1.html" class="gnb__link" aria-expanded="false" aria-controls="gnb-sub2">이체</a>
+          <div class="gnb__sub" id="gnb-sub2"><ul><li><a href="transfer/step1.html">계좌이체</a></li><li><a href="#none">이체결과조회</a></li><li><a href="#none">자동이체</a></li></ul></div>
+        </li>
+        <li class="gnb__item">
+          <a href="#none" class="gnb__link" aria-expanded="false" aria-controls="gnb-sub3">공과금</a>
+          <div class="gnb__sub" id="gnb-sub3"><ul><li><a href="#none">공과금 납부</a></li><li><a href="#none">납부내역</a></li></ul></div>
+        </li>
+        <li class="gnb__item">
+          <a href="product/list.html" class="gnb__link" aria-expanded="false" aria-controls="gnb-sub4">금융상품</a>
+          <div class="gnb__sub" id="gnb-sub4"><ul><li><a href="product/list.html">예금·적금</a></li><li><a href="#none">대출</a></li><li><a href="#none">펀드</a></li><li><a href="#none">외화예금</a></li></ul></div>
+        </li>
+        <li class="gnb__item">
+          <a href="#none" class="gnb__link" aria-expanded="false" aria-controls="gnb-sub5">외환</a>
+          <div class="gnb__sub" id="gnb-sub5"><ul><li><a href="#none">환율조회</a></li><li><a href="#none">환전</a></li></ul></div>
+        </li>
+        <li class="gnb__item">
+          <a href="#none" class="gnb__link" aria-expanded="false" aria-controls="gnb-sub6">카드</a>
+          <div class="gnb__sub" id="gnb-sub6"><ul><li><a href="#none">카드 안내</a></li></ul></div>
+        </li>
+        <li class="gnb__item">
+          <a href="cs/faq.html" class="gnb__link" aria-expanded="false" aria-controls="gnb-sub7">고객센터</a>
+          <div class="gnb__sub" id="gnb-sub7"><ul><li><a href="notice/list.html">공지사항</a></li><li><a href="cs/faq.html">자주하는 질문</a></li></ul></div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-btns">
+      <!-- 4-04 통합검색 -->
+      <button type="button" class="btn-search" aria-label="통합검색" aria-expanded="false" aria-controls="searchLayer">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+      </button>
+      <!-- 4-06 전체메뉴 -->
+      <button type="button" class="btn-allmenu" aria-label="전체메뉴 열기" aria-expanded="false" aria-controls="allMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 4-05 검색 레이어 -->
+  <div class="search-layer" id="searchLayer">
+    <form action="#none" role="search">
+      <label for="searchInput" class="blind">검색어</label>
+      <input type="search" id="searchInput" placeholder="검색어를 입력하세요">
+      <button type="submit" class="btn btn--primary">검색</button>
+    </form>
+  </div>
+</div>
+</header>
+
+<!-- 전체메뉴 (모바일: GNB·유틸 통합) -->
+<div class="all-menu" id="allMenu" role="dialog" aria-modal="true" aria-labelledby="allMenuTitle">
+  <div class="all-menu__head">
+    <h2 id="allMenuTitle">전체메뉴</h2>
+    <button type="button" class="btn btn--line btn--s" data-action="close-allmenu">닫기</button>
+  </div>
+  <div class="all-menu__util">
+    <a href="login.html" class="btn btn--primary btn--s only-logout">로그인</a>
+    <button type="button" class="btn btn--line btn--s" data-font="down">글자 작게</button>
+    <button type="button" class="btn btn--line btn--s" data-font="up">글자 크게</button>
+    <button type="button" class="btn btn--line btn--s btn-contrast" aria-pressed="false">고대비</button>
+  </div>
+  <div class="all-menu__body">
+    <div><h3>조회</h3><ul><li><a href="account/list.html">계좌조회</a></li><li><a href="account/history.html">거래내역</a></li></ul></div>
+    <div><h3>이체</h3><ul><li><a href="transfer/step1.html">계좌이체</a></li><li><a href="#none">이체결과조회</a></li></ul></div>
+    <div><h3>금융상품</h3><ul><li><a href="product/list.html">예금·적금</a></li><li><a href="#none">대출</a></li></ul></div>
+    <div><h3>고객센터</h3><ul><li><a href="notice/list.html">공지사항</a></li><li><a href="cs/faq.html">자주하는 질문</a></li></ul></div>
+  </div>
+</div>
+
+<!-- ===================== MAIN-01 본문 ===================== -->
+<main id="content" class="main inner" tabindex="-1">
+
+  <div class="visual">
+    <!-- 5-01 메인 배너 · C: 배너 목록 (GET /api/main/banners) -->
+    <section class="main-banner" aria-roledescription="캐러셀" aria-label="주요 소식">
+      <div class="main-banner__slides">
+        <!-- 5-02 슬라이드 (반복) -->
+        <div class="main-banner__slide is-active" role="group" aria-roledescription="슬라이드" aria-label="4개 중 1번째">
+          <span class="main-banner__label">신상품</span><!-- 5-03 C: label -->
+          <h2 class="main-banner__title">매달 원하는 만큼,<br>내 속도대로 모으는 적금</h2><!-- 5-04 C: title -->
+          <p class="main-banner__desc">모아 자유적금 · 1개월부터 36개월까지<br>납입 금액과 날짜를 자유롭게</p><!-- 5-05 C: subTitle -->
+          <a href="product/detail.html?prdCd=SV001" class="main-banner__more">상품 자세히 보기 <span aria-hidden="true">→</span></a><!-- 5-06 C: linkText, linkUrl -->
+          <!-- 5-07 C: imageUrl, altText -->
+          <div class="main-banner__visual phone" role="img" aria-label="모아뱅크 앱에서 자유적금 목표를 확인하는 화면">
+            <div class="phone__screen" aria-hidden="true">
+              <span class="phone__brand">모아뱅크</span>
+              <div class="phone__card">모아 자유적금<strong class="phone__amount">[잔액] 원</strong></div>
+              <div class="phone__card">여행 자금 모으기 62%<div class="phone__bar"><span></span></div></div>
+              <div class="phone__card">자동이체 매월 25일</div>
+            </div>
+          </div>
+        </div>
+        <div class="main-banner__slide" role="group" aria-roledescription="슬라이드" aria-label="4개 중 2번째">
+          <span class="main-banner__label">이벤트</span>
+          <h2 class="main-banner__title">첫 계좌 개설하고<br>모아포인트 받아가세요</h2>
+          <p class="main-banner__desc">12월 31일까지 신규 고객 대상</p>
+          <a href="#none" class="main-banner__more">이벤트 자세히 보기 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="main-banner__slide" role="group" aria-roledescription="슬라이드" aria-label="4개 중 3번째">
+          <span class="main-banner__label">공지</span>
+          <h2 class="main-banner__title">글자 크기와 고대비 모드,<br>이제 모든 화면에서</h2>
+          <p class="main-banner__desc">상단 유틸 메뉴에서 바로 바꿀 수 있어요</p>
+          <a href="accessibility.html" class="main-banner__more">웹 접근성 정책 보기 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="main-banner__slide" role="group" aria-roledescription="슬라이드" aria-label="4개 중 4번째">
+          <h2 class="main-banner__title">보이스피싱 예방,<br>모아뱅크가 함께합니다</h2>
+          <p class="main-banner__desc">의심되는 연락은 바로 끊고 고객센터로 확인하세요</p>
+          <a href="#none" class="main-banner__more">피해 예방 안내 보기 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <!-- 5-08~11 배너 컨트롤 : 배너 1개면 숨김 -->
+      <div class="main-banner__ctrl">
+        <p><span class="blind">현재</span><span class="current">1</span> / <span class="blind">전체</span><span class="total">4</span></p>
+        <button type="button" class="btn-play" aria-label="자동 전환 멈춤">
+          <svg class="ico-pause" viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          <svg class="ico-play" viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true" hidden><path d="M7 5l12 7-12 7z"/></svg>
+        </button>
+        <button type="button" class="btn-prev" aria-label="이전 배너"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="btn-next" aria-label="다음 배너"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+
+      <!-- 6 캐릭터 · 말풍선 : 장식 -->
+      <div class="main-banner__deco deco" aria-hidden="true">
+        <span class="deco__bubble">차곡차곡 같이 모아요!</span>
+        <img src="assets/images/character/momo.svg" alt="" class="deco__momo">
+        <img src="assets/images/character/arong.svg" alt="" class="deco__arong">
+      </div>
+    </section>
+
+    <!-- 7 로그인 박스 -->
+    <section class="login-box" aria-labelledby="loginBoxTitle">
+      <!-- [비로그인] 7-01~08 -->
+      <div class="only-logout">
+        <h2 class="login-box__title" id="loginBoxTitle">개인 인터넷뱅킹</h2>
+        <p class="login-box__desc">로그인하고 모든 서비스를 이용하세요</p>
+        <div class="login-box__btns">
+          <a href="login.html?type=fin" class="btn btn--primary">금융인증서 로그인</a><!-- 7-03 -->
+          <a href="login.html?type=cert" class="btn btn--line">공동인증서 로그인</a><!-- 7-04 -->
+          <a href="login.html?type=simple" class="btn btn--line">간편 로그인</a><!-- 7-05 -->
+        </div>
+        <ul class="login-box__sub">
+          <li><a href="login.html?type=id">아이디 로그인</a></li><!-- 7-06 -->
+          <li><a href="#none">비회원 조회</a></li><!-- 7-07 범위 외 -->
+        </ul>
+      </div>
+      <!-- [로그인] 7-09~13 D: custNm, lastLoginDt, mainAcctNm, mainAcctNo, mainAcctBal -->
+      <div class="only-login">
+        <h2 class="login-box__title"><span data-bind="custNm">홍길동</span>님, 반가워요</h2>
+        <p class="login-box__last">최근 접속 <time data-bind="lastLoginDt" datetime="2026-12-21T14:30">2026.12.21 14:30</time></p>
+        <dl class="login-box__acct">
+          <dt data-bind="mainAcctNm">모아 생활통장</dt>
+          <dd data-bind="mainAcctNo">123-****-5678</dd>
+          <dd class="balance"><span class="balance-value" data-bind="mainAcctBal" hidden>1,250,000원</span><span class="balance-mask">잔액 숨김</span></dd>
+        </dl>
+        <button type="button" class="btn btn--line btn--s btn-balance" aria-pressed="false">잔액 보기</button>
+        <div class="login-box__acct-btns" style="margin-top:12px">
+          <a href="account/list.html" class="btn btn--line">조회</a>
+          <a href="transfer/step1.html" class="btn btn--primary">이체</a>
+        </div>
+      </div>
+      <!-- 7-08 -->
+      <p class="login-box__cert only-logout"><span>인증서가 없으신가요?</span><a href="#none">발급/재발급</a></p>
+    </section>
+  </div>
+
+  <!-- 8 빠른메뉴 -->
+  <section aria-labelledby="quickTitle">
+    <h2 id="quickTitle" class="blind">빠른 메뉴</h2>
+    <ul class="quick" aria-label="자주 찾는 메뉴">
+      <li><a href="account/list.html" data-need-login><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M7 15h4"/></svg>계좌조회</a></li><!-- 8-02 -->
+      <li><a href="transfer/step1.html" data-need-login><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>계좌이체</a></li><!-- 8-03 -->
+      <li><a href="#none"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8l5-5 5 5M5 21h14"/></svg>이체결과</a></li><!-- 8-04 -->
+      <li><a href="#none"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>공과금납부</a></li><!-- 8-05 -->
+      <li><a href="#none"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h8M10 6l2 4 2-4"/></svg>환율조회</a></li><!-- 8-06 -->
+      <li><a href="#none"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>증명서발급</a></li><!-- 8-07 -->
+      <li><a href="#none"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>보안센터</a></li><!-- 8-08 -->
+      <li><a href="cs/faq.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>자주하는질문</a></li><!-- 8-09 -->
+    </ul>
+  </section>
+
+  <!-- 9 금융사기 주의 · C: 안내 문구 -->
+  <div class="notice-bar" role="note">
+    <strong class="notice-bar__title">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 21h20z"/><path d="M12 10v5M12 18h.01" stroke-linecap="round"/></svg>
+      금융사기 주의
+    </strong>
+    <p class="notice-bar__text">모아뱅크는 전화·문자로 개인정보나 이체를 절대 요구하지 않습니다.</p>
+    <a href="#none" class="notice-bar__link">피해 예방 안내</a><!-- 9-04 -->
+  </div>
+
+  <!-- 10 금융상품 · D: GET /api/products?type= -->
+  <section class="product" aria-labelledby="productTitle">
+    <div>
+      <h2 class="product__title" id="productTitle">지금 많이 찾는<br>금융상품</h2><!-- 10-01 -->
+      <p class="product__desc">목적에 맞는 상품을 한눈에 비교해 보세요.</p><!-- 10-02 -->
+      <!-- 10-03 상품 종류 탭 : ↑↓ ←→ 키 이동 -->
+      <div class="tab" role="tablist" aria-label="상품 종류" aria-orientation="vertical">
+        <button type="button" class="tab__btn" role="tab" id="tab-deposit" aria-controls="prdPanel" aria-selected="true" data-type="deposit">예금·적금</button>
+        <button type="button" class="tab__btn" role="tab" id="tab-loan" aria-controls="prdPanel" aria-selected="false" tabindex="-1" data-type="loan">대출</button>
+        <button type="button" class="tab__btn" role="tab" id="tab-fund" aria-controls="prdPanel" aria-selected="false" tabindex="-1" data-type="fund">펀드</button>
+        <button type="button" class="tab__btn" role="tab" id="tab-fx" aria-controls="prdPanel" aria-selected="false" tabindex="-1" data-type="fx">외화예금</button>
+      </div>
+    </div>
+    <div class="prd-list" id="prdPanel" role="tabpanel" aria-labelledby="tab-deposit">
+      <div class="prd-list__head" aria-hidden="true"><span>상품명</span><span>기간</span><span>금리(세전)</span><span></span></div><!-- 10-04 -->
+      <ul class="prd-list__items">
+        <!-- 10-05 상품 항목 : main.js에서 PRODUCTS 데이터로 렌더링 (아래는 JS 미동작 시 기본 마크업) -->
+        <li class="prd-list__item">
+          <div class="prd-list__name">
+            <h3><span class="badge">적금</span>모아 자유적금</h3><!-- 10-06 D: prdTypeNm / 10-07 D: prdNm -->
+            <p>매달 자유롭게 넣는 비대면 전용 적금</p><!-- 10-08 D: prdDesc -->
+          </div>
+          <dl><dt>가입기간</dt><dd>1~36개월</dd></dl><!-- 10-09 D: termText -->
+          <dl class="rate"><dt>최고</dt><dd>연 3.50%</dd></dl><!-- 10-10 D: rateType, rate -->
+          <a href="product/detail.html?prdCd=SV001" class="btn btn--line btn--s prd-list__go">자세히<span class="blind"> 모아 자유적금</span></a><!-- 10-11 D: prdCd -->
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="bottom">
+    <!-- 11 공지사항 · D: GET /api/notices?size=5 -->
+    <section aria-labelledby="noticeTitle">
+      <div class="sec-head">
+        <h2 class="sec-head__title" id="noticeTitle">공지사항</h2>
+        <a href="notice/list.html" class="sec-head__more" aria-label="공지사항 더보기">+</a>
+      </div>
+      <ul class="board-list">
+        <li><a href="notice/detail.html?id=NT1204">전자금융 서비스 정기 점검 안내 (12/27 00:00~06:00)</a><time datetime="2026-12-18">12.18</time></li>
+        <li><a href="notice/detail.html?id=NT1203">고대비·글자 확대 기능 추가 안내</a><time datetime="2026-12-15">12.15</time></li>
+        <li><a href="notice/detail.html?id=NT1202">개인정보처리방침 개정 안내</a><time datetime="2026-12-10">12.10</time></li>
+        <li><a href="notice/detail.html?id=NT1201">연말 영업점 운영 시간 변경 안내</a><time datetime="2026-12-05">12.05</time></li>
+        <li><a href="notice/detail.html?id=NT1200">공동인증서 유효기간 만료 사전 안내</a><time datetime="2026-12-01">12.01</time></li>
+      </ul>
+    </section>
+
+    <!-- 12 이벤트 · C: GET /api/events -->
+    <section aria-labelledby="eventTitle">
+      <div class="sec-head">
+        <h2 class="sec-head__title" id="eventTitle">이벤트</h2>
+        <a href="#none" class="sec-head__more" aria-label="이벤트 더보기">+</a>
+      </div>
+      <div class="event">
+        <a href="#none" class="event__slide is-active">
+          <span class="event__label">12월 이벤트</span>
+          <strong class="event__title">자유적금 첫 가입하면<br>모아포인트 적립</strong>
+          <img src="assets/images/character/arong.svg" alt="" class="event__img">
+        </a>
+        <a href="#none" class="event__slide" hidden>
+          <span class="event__label">상시 이벤트</span>
+          <strong class="event__title">친구에게 모아뱅크를<br>소개해 주세요</strong>
+          <img src="assets/images/character/momo.svg" alt="" class="event__img">
+        </a>
+        <a href="#none" class="event__slide" hidden>
+          <span class="event__label">앱 이벤트</span>
+          <strong class="event__title">모아뱅크 앱 첫 로그인<br>커피 쿠폰 증정</strong>
+          <img src="assets/images/character/arong.svg" alt="" class="event__img">
+        </a>
+        <div class="event__ctrl">
+          <button type="button" class="btn-prev" aria-label="이전 이벤트"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <p><span class="current">1</span> / <span class="total">3</span></p>
+          <button type="button" class="btn-next" aria-label="다음 이벤트"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 고객센터 -->
+    <section class="cs" aria-labelledby="csTitle">
+      <div class="sec-head">
+        <h2 class="sec-head__title" id="csTitle">고객센터</h2>
+        <a href="cs/faq.html" class="sec-head__more" aria-label="고객센터 더보기">+</a>
+      </div>
+      <a href="#none" class="cs__bot"><!-- 13-03 -->
+        <img src="assets/images/character/momo.svg" alt="">
+        <div><strong>모아톡 챗봇 상담</strong><span>24시간, 곰돌이 모모가 답해드려요</span></div>
+      </a>
+      <dl class="cs__tel">
+        <div><dt>대표번호</dt><dd>[대표번호]</dd></div><!-- 13-04 모바일: tel: 링크 -->
+        <div><dt>분실·사고신고 (24시간)</dt><dd>[신고번호]</dd></div><!-- 13-05 -->
+        <div><dt>청각·언어장애인 상담</dt><dd>문자·영상</dd></div><!-- 13-06 -->
+      </dl>
+    </section>
+  </div>
+</main>
+
+<!-- ===================== 14 푸터 ===================== -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="inner">
+      <ul class="footer__links"><!-- 14-02 -->
+        <li><a href="#none" class="is-privacy">개인정보처리방침</a></li>
+        <li><a href="#none">이용약관</a></li>
+        <li><a href="#none">전자금융거래약관</a></li>
+        <li><a href="accessibility.html">웹접근성 정책</a></li>
+        <li><a href="sitemap.html">사이트맵</a></li>
+      </ul>
+      <!-- 14-03 패밀리 사이트 : 선택만으로 이동하지 않음 -->
+      <form class="footer__family" action="#none">
+        <label for="familySite" class="blind">패밀리 사이트</label>
+        <select id="familySite">
+          <option value="">패밀리 사이트</option>
+          <option value="#none">모아카드</option>
+          <option value="#none">모아증권</option>
+        </select>
+        <button type="submit" class="btn btn--line btn--s" title="새 창 열림">이동</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="inner">
+      <p>
+        본 사이트는 웹 퍼블리싱 포트폴리오를 위한 가상 은행입니다.<br>
+        캐릭터 '모모 · 아롱' · Design &amp; Markup 임연아 · KWCAG 2.2 / WCAG 2.2 AA 기준 작업<br>
+        <small>Copyright © MOA BANK Portfolio. All rights reserved.</small>
+      </p>
+      <ul class="footer__marks"><!-- 14-07 -->
+        <li>웹 접근성<br>준수 작업</li>
+        <li>반응형<br>대응</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- MOD-01 세션 만료 안내 모달 -->
+<div class="modal" id="sessionModal" role="dialog" aria-modal="true" aria-labelledby="sessionModalTitle" aria-describedby="sessionModalText">
+  <div class="modal__box">
+    <div class="modal__head">
+      <h2 class="modal__title" id="sessionModalTitle">로그인 시간 연장</h2>
+      <button type="button" class="modal__close" data-action="close-modal" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="modal__text" id="sessionModalText">로그인 유지 시간이 1분 남았습니다.<br>연장하시겠습니까?</p>
+    <p class="modal__time" data-bind="remainTime">01:00</p>
+    <div class="modal__btns">
+      <button type="button" class="btn btn--line" data-action="logout">로그아웃</button>
+      <button type="button" class="btn btn--primary" data-action="extend">연장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 화면낭독기 안내 (aria-live) -->
+<div class="blind" aria-live="polite" id="liveRegion"></div>
+
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
